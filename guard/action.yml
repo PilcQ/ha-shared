@@ -1,0 +1,10 @@
+name: Event loop guard
+description: Fails when a response is decoded or parsed directly in an async function.
+
+runs:
+  using: composite
+  steps:
+    # Uses the Python set up earlier in the job. -I keeps the checked
+    # repository's own files off the import path.
+    - run: python -I "$GITHUB_ACTION_PATH/check.py" "$GITHUB_WORKSPACE"
+      shell: bash
